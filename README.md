@@ -35,7 +35,7 @@ sequenceDiagram
     B->>D: requests.get(학식 페이지)
     D-->>B: HTML
     B->>B: BeautifulSoup 파싱
-    Note over B: tr 순회 · th 식사 구분<br/>td 요일별 셀
+    Note over B: tr · th · td 순회 파싱
     B-->>U: 주간 식단 메시지 전송
 ```
 
