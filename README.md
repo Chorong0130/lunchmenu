@@ -32,10 +32,11 @@ sequenceDiagram
     participant D as 대진대 학식 페이지
 
     U->>B: !lunch
-    B->>D: requests.get(subview.do)
+    B->>D: requests.get(학식 페이지)
     D-->>B: HTML
-    B->>B: BeautifulSoup 파싱<br/>tr 순회 · th 식사 구분 · td 요일별 셀
-    B-->>U: 채널에 주간 식단 메시지 전송
+    B->>B: BeautifulSoup 파싱
+    Note over B: tr 순회 · th 식사 구분<br/>td 요일별 셀
+    B-->>U: 주간 식단 메시지 전송
 ```
 
 1. `requests`로 학식 페이지(`https://www.daejin.ac.kr/daejin/6396/subview.do`) HTML을 가져옵니다.
