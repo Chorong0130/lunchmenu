@@ -1,39 +1,50 @@
-한국어
+# lunchmenu 🍱
 
+> 대진대학교 학식 페이지를 긁어서, 디스코드에서 `!lunch` 한 번으로 이번 주 식단을 채널에 띄워 주는 봇입니다.
 
-[프로그램 설명]
+```
+!lunch
+[중식]  월: ...  화: ...  수: ...  목: ...  금: ...
+[석식]  월: ...  화: ...  수: ...  목: ...  금: ...
+```
 
-  이 프로그램은 재학 중인 대학교의 일주일 식단에 대한 페이지를 html 형식으로 받아와 이를 html 태그에 따라 구분한 뒤, 
+## 동작 방식
 
-  필요한 부분만을 특정 형식에 따라 구성하여 디스코드 봇에서 "!lunch" 라는 명령어가 입력될 시에 해당 디스코드 채널에 출력해주는 파이썬 프로그램입니다.
+1. `requests`로 학식 페이지(`https://www.daejin.ac.kr/daejin/6396/subview.do`) HTML을 가져옵니다.
+2. `BeautifulSoup`으로 표 행(`<tr>`)을 순회하며 식사 구분(`<th>`)과 요일별 셀(`<td>`)을 나눕니다.
+3. 디스코드 메시지가 `!lunch`이면 정리한 표를 해당 채널로 보냅니다.
 
+## 사용법
 
-[사용한 모듈과 그 사용에 관한 설명]
+1. Python 3.10 이상
 
-  사용한 모듈 : Discord, Requests, BeautifulSoup
+2. 의존성 설치
 
-  저는 Discord, Requests 모듈들을 Import 하여 디스코드 서버에서의 Bot과 관한 통신을 구축하였습니다, 
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-  BeautifulSoup 모듈은 크롤링한 html 파일을 파싱하는 작업에 사용되었습니다. 
+3. [Discord Developer Portal](https://discord.com/developers/applications)에서 봇을 만들고 **MESSAGE CONTENT INTENT**를 켠 뒤, `LunchMenu.py`의 `TOKEN` 값을 발급받은 봇 토큰으로 바꿉니다.
 
------------------------------------------------------------------------------------------------------------------------------------------
+   ```python
+   TOKEN = 'Discord Bot Token'   # ← 본인 봇 토큰으로 교체
+   ```
 
-English
+4. 봇을 서버에 초대하고 실행한 뒤, 채널에서 `!lunch`를 입력합니다.
 
+   ```bash
+   python LunchMenu.py
+   ```
 
-[Program explanation]
+## 참고
 
-  This Python program takes pages about the weekly diet of my university in the form of html, 
+- 봇 토큰은 절대 커밋하지 마세요. 이 저장소의 `TOKEN` 값은 자리표시자입니다.
+- 학교 홈페이지의 표 구조가 바뀌면 파싱이 깨집니다. 그때는 `crawl_data()`의 `find_all('tr')`과 `<th>` 처리 부분을 확인하면 됩니다.
 
-  distinguishes them according to the html tag, configures only the necessary parts according to a specific format, and outputs them 
+## 기술 스택
 
-  to the corresponding Discord channel when the command "!lunch" is entered in the Discord bot.
+`Python` · `discord.py` · `requests` · `BeautifulSoup4`
 
+## 라이선스
 
-[Explanation of the module used and its usage]
-
-  The modules I used: Discord, Requests, BeautifulSoup
-
-  I imported Discord, Requests modules to build communication with Bot on Discord server, 
-
-  BeautifulSoup module was used to parse crawled html files.
+MIT
